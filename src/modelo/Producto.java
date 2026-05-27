@@ -17,30 +17,20 @@ public abstract class Producto {
         this.precio = precio;
     }
 
-    public String getSku() {
-        return sku;
-    }
-
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public int getStockActual() {
-        return stockActual;
-    }
+    public String getSku() { return sku; }
+    public String getNombre() { return nombre; }
+    public int getStockActual() { return stockActual; }
 
     public void setStockActual(int cantidad) {
         if (cantidad >= 0) {
             this.stockActual = cantidad;
         } else {
-            throw new IllegalArgumentException("El stock no puede ser negativo.");
+            System.out.println("Error: El stock no puede ser negativo.");
+            this.stockActual = 0;
         }
     }
 
-    public double getCosto() {
-        return costo;
-    }
+    public double getCosto() { return costo; }
 
     public abstract double calcularValorInventario();
 }
